@@ -15,7 +15,7 @@ Diese Datei beschreibt den Rechenweg von den Parametern in [`config/study.json`]
 | Jahresbetrieb und Sensitivitäten | `scripts/annual.py` | `annual.csv`, `annual_check.csv`, `base_grid.csv`, `results/data/annual_*.csv.gz` |
 | Grafiken und Berichte | `scripts/figures.py`, `scripts/report.py` | `results/figures/`, `results/reports/` |
 
-`scripts/reproduce.py` führt alle Schritte nacheinander aus (etwa 10 Minuten). `scripts/verify_delivery.py` startet die Tests, prüft die Aussagen des README gegen die Tabellen und vergleicht alle ausgelieferten Dateien mit den Prüfsummen in `results/delivery.json`. Die Berichte übernehmen jede Zahl aus der Konfiguration, den Referenzwerten oder den Ergebnistabellen.
+`scripts/reproduce.py` führt alle Schritte nacheinander aus (etwa 10 Minuten). `scripts/verify_delivery.py` startet die Tests und vergleicht die Ergebnisdateien mit den Prüfsummen in `results/delivery.json`. Die Zahlen in den Berichten stammen aus der Konfiguration, den Referenzwerten und den Ergebnistabellen.
 
 ## Regelwerke und Grenzwerte
 

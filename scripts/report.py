@@ -269,27 +269,31 @@ def pages(c, t, v):
     ]
     first = ("Kurzfassung", [
         ("sub", "Fragestellung"),
-        ("text", f"Ein Projektierer plant in einem ländlichen 20-kV-Netz eine Anlagenkombination für die "
-                 f"Innovationsausschreibung: {v['mwp']} MWp Photovoltaik mit {v['pv_mw']} MW Wechselrichterleistung und "
-                 f"einen Batteriespeicher mit {v['st_mw']} MW und {v['st_mwh']} MWh, der nur aus der PV geladen wird. "
-                 f"Beantragt wird die Summe der Umrichterleistungen, ΣP_Emax = {v['p_emax']} MW. Zur Wahl stehen ein "
-                 f"Abzweig A, {v['km_a']} km vom Park entfernt, und die Sammelschiene B des Umspannwerks in "
-                 f"{v['km_b']} km Entfernung."),
+        ("text", "Ein Projektierer plant in einem ländlichen 20-kV-Netz eine Anlagenkombination für die "
+                 f"Innovationsausschreibung. Sie besteht aus {v['mwp']} MWp Photovoltaik mit {v['pv_mw']} MW "
+                 f"Wechselrichterleistung und einem Batteriespeicher mit {v['st_mw']} MW und {v['st_mwh']} MWh, der "
+                 "nur aus der PV geladen wird. Beantragt wird die Summe der Umrichterleistungen, ΣP_Emax = "
+                 f"{v['p_emax']} MW. Für den Netzanschlusspunkt (NAP) gibt es zwei Möglichkeiten: den Abzweig A, "
+                 f"{v['km_a']} km vom Park entfernt, und die Sammelschiene B des Umspannwerks in {v['km_b']} km "
+                 "Entfernung."),
         ("sub", "Ergebnis"),
-        ("text", f"An A lässt das Netz {v['p_av_e_a']} MW zu, also {v['share_a']} % der beantragten Leistung. "
-                 f"Begrenzend ist die Spannungsänderung von {v['du_lim']} % gegenüber der Spannung ohne Park. B nimmt "
-                 f"die beantragte Leistung auf; der Park erreicht dort im Jahr {v['p_max_b']} MW, weil der Speicher "
-                 f"nur PV-Energie verschiebt. Mit 2-h-Speicher speist der Park an A {v['gap']} MWh/a "
-                 f"({v['gap_share']} %) weniger ein als an B, ohne Speicher {v['gap0']} MWh/a. Bei "
-                 f"{v['low_yield']} kWh/kWp liegt A um {v['low_gap']} MWh/a vor B. Mit 2-h-Speicher sind beide "
-                 f"Standorte in den untersuchten Fällen energetisch etwa gleichwertig."),
+        ("text", f"An A sind {v['p_av_e_a']} MW möglich, also {v['share_a']} % der beantragten Leistung. Bei "
+                 f"höherer Einspeisung würde sich die Spannung um mehr als {v['du_lim']} % gegenüber dem Netz ohne "
+                 "Park ändern. An B lässt sich die volle beantragte Leistung anschließen. Im Jahresbetrieb "
+                 f"erreicht der Park dort höchstens {v['p_max_b']} MW, weil der Speicher nur PV-Energie zeitlich "
+                 f"verschiebt. Mit dem 2-h-Speicher speist der Park an A {v['gap']} MWh/a ({v['gap_share']} %) "
+                 f"weniger ein als an B, ohne Speicher sind es {v['gap0']} MWh/a. Bei einem Ertrag von "
+                 f"{v['low_yield']} kWh/kWp liegt A mit Speicher um {v['low_gap']} MWh/a vor B. In den untersuchten "
+                 "Fällen sind beide Standorte mit 2-h-Speicher energetisch also etwa gleichwertig."),
         ("table", summary, [0.38, 0.31, 0.31], 8.6, None),
         ("image", "speicher", 150, "Abregelung an A und Nettoeinspeisung am NAP je Speicherdauer"),
-        ("text", "Modellstudie im SimBench-Netz mit idealer Spannungsregelung im Umspannwerk und vorbemessenem "
-                 "Kabel. Schutz, Ausfall eines Transformators, Kosten und Erlöse sind nicht untersucht."),
+        ("text", "Gerechnet wird im SimBench-Netz mit idealer Spannungsregelung im Umspannwerk und einem "
+                 "vorbemessenen Kabel. Schutz, Ausfall eines Transformators, Kosten und Erlöse wurden nicht "
+                 "untersucht."),
     ])
     scenario = ("Szenario und Annahmen", [
-        ("text", "Netz und Park sind Modelle. Nicht belegte Werte sind als Annahme gekennzeichnet."),
+        ("text", "Das Netz stammt aus SimBench, der Park ist frei gewählt. Werte ohne Quelle sind in der Tabelle "
+                 "als Annahme gekennzeichnet."),
         ("table", [
             ["Größe", "Wert", "Grundlage"],
             ["Netz", f"SimBench {c['grid']['network']}, 20 kV, {v['trafos']} × {v['trafo_mva']} MVA",
@@ -316,61 +320,62 @@ def pages(c, t, v):
         ("sub", "Einordnung"),
         ("text", f"In der Innovationsausschreibung zum {v['bid_date']} erhielten {v['awards']} Gebote mit zusammen "
                  f"{v['awarded_mw']} MW einen Zuschlag. Laut Zuschlagsliste verbinden {v['all_combined']} Solar und "
-                 f"Speicher; im Mittel sind es {v['mean_mw']} MW, die Spanne reicht von {v['award_min']} bis "
-                 f"{v['award_max']} MW. Der Park liegt mit {v['installed']} MW installierter Leistung knapp über dem "
-                 f"Mittelwert. Der Speicher erreicht mit {v['st_mw']} von {v['installed']} MW genau den Mindestanteil "
-                 f"von {v['share_req']} %, und {v['st_mwh']} MWh erlauben {v['req_h']} Stunden Einspeicherung mit "
-                 f"Nennleistung. Bei der Entladung liefert der volle Speicher {v['usable_mwh']} MWh."),
-        ("text", f"Die PV-Zeitreihe ist das SimBench-Profil PV3, skaliert auf {v['yield_']} kWh/kWp. Das ISE nennt "
-                 f"diesen Wert für eine neue Südanlage mit {v['irr']} kWh/m² Einstrahlung in Modulebene und "
-                 f"{v['pr']} % Performance Ratio. Das skalierte Profil erreicht {v['peak']} kW/kWp; der "
-                 f"Wechselrichter begrenzt {v['clipping']} MWh/a, danach bleiben {v['after_inv']} kWh/kWp. Das Profil "
-                 f"liegt auf derselben Zeitachse wie Last und Wind. Ohne Park und mit der festen Quellspannung von "
-                 f"{v['fixed_source']} pu läge das Netz in {v['fixed_share']} % der Viertelstunden außerhalb des "
-                 f"Bandes, mit geregelter Sammelschiene bei {v['u_base_min']} bis {v['u_base_max']} pu. Die Regelung ist "
-                 f"eine tragende Annahme."),
+                 f"Speicher. Im Mittel sind es {v['mean_mw']} MW je Zuschlag, die Spanne reicht von "
+                 f"{v['award_min']} bis {v['award_max']} MW. Mit {v['installed']} MW installierter Leistung liegt "
+                 f"der Park knapp über diesem Mittelwert. Der Speicher kommt mit {v['st_mw']} von {v['installed']} "
+                 f"MW genau auf den vorgeschriebenen Mindestanteil von {v['share_req']} %. Seine "
+                 f"{v['st_mwh']} MWh reichen aus, um {v['req_h']} Stunden lang mit Nennleistung zu laden. Beim Entladen liefert der "
+                 f"volle Speicher {v['usable_mwh']} MWh."),
+        ("text", f"Als PV-Zeitreihe dient das SimBench-Profil PV3, skaliert auf {v['yield_']} kWh/kWp. Diesen Wert "
+                 f"nennt das Fraunhofer ISE für eine neue Südanlage mit {v['irr']} kWh/m² Einstrahlung in "
+                 f"Modulebene und {v['pr']} % Performance Ratio. Das skalierte Profil erreicht {v['peak']} kW/kWp. "
+                 f"Durch die Begrenzung im Wechselrichter gehen {v['clipping']} MWh/a verloren, übrig bleiben "
+                 f"{v['after_inv']} kWh/kWp. Die Zeitachse ist dieselbe wie bei Last und Wind."),
     ])
-    fixed = (f"Reagieren die Stufenschalter auf den Park nicht, beträgt die Spannungsänderung bei P_AV,E in den "
+    fixed = (f"Reagieren die Stufenschalter nicht auf den Park, beträgt die Spannungsänderung bei P_AV,E in den "
              f"vier Planungsfällen an A höchstens {v['du_fixed_a']} % und an B {v['du_fixed_b']} %. ")
-    fixed += ("Die Grenze von A wird in diesen Fällen auch ohne Regelung knapp eingehalten; der Jahresbetrieb setzt "
-              "die Regelung der Sammelschiene dagegen voraus." if v["fixed_ok"] else
-              "Das liegt über der Grenze; das Ergebnis für A setzt die Spannungsregelung im Umspannwerk voraus.")
+    fixed += ("Die Grenze an A wird also auch dann knapp eingehalten. Der Jahresbetrieb setzt die Regelung der "
+              "Sammelschiene dagegen voraus." if v["fixed_ok"] else
+              "Das liegt über der Grenze. Das Ergebnis für A setzt deshalb die Spannungsregelung im Umspannwerk "
+              "voraus.")
     grid_page = ("Netzverträglichkeit", [
-        ("text", f"Die Prüfung folgt der Sicht des Netzbetreibers. Last und Erzeugung folgen den vier SimBench-"
-                 f"Planungsfällen mit hoher Einspeisung, je zwei bei Stark- und Schwachlast. Der Park speist mit "
-                 f"cos φ = 1, die Stufenschalter halten die Sammelschiene auf dem Wert des Falls ohne Park. Die "
-                 f"größte zulässige Leistung wird in Schritten von {v['scan_step']} MW und dann durch "
-                 f"Intervallhalbierung auf {v['resolution']} MW bestimmt."),
+        ("text", "Aus Sicht des Netzbetreibers zählt, wie viel Leistung das Netz auch bei ungünstiger Belastung "
+                 "noch aufnimmt. Gerechnet werden deshalb die vier SimBench-Planungsfälle mit hoher Einspeisung, "
+                 "je zwei bei Stark- und Schwachlast. Der Park speist mit cos φ = 1 ein, und die Stufenschalter "
+                 "halten die Sammelschiene auf dem Wert, den sie ohne Park hätte. Die größte zulässige Leistung "
+                 f"wird zuerst in Schritten von {v['scan_step']} MW gesucht und dann durch Intervallhalbierung auf "
+                 f"{v['resolution']} MW genau bestimmt."),
         ("table", [["Fall", "A: Grenze [MW]", "A: begrenzt durch", "B: Grenze [MW]",
                     f"B: Auslastung bei {v['searched']} MW"]]
                   + [case_row(k) for k in c["grid"]["stress_cases"]], [0.12, 0.2, 0.24, 0.2, 0.24], 8.6,
          "Netzgrenzen in den Planungsfällen"),
         ("image", "netzanschluss", 205, "Spannungsänderung und Auslastung über der Einspeisung"),
-        ("text", f"An A steigt die Spannung am Ende des Abzweigs nahezu linear mit der Einspeisung. P_AV,E wird auf "
+        ("text", "An A steigt die Spannung am Ende des Abzweigs nahezu linear mit der Einspeisung. P_AV,E wird auf "
                  f"{v['p_av_e_a']} MW abgerundet. Bei {v['overload_a']} MW wäre zusätzlich eine Leitung über "
-                 f"{v['load_lim']} % ausgelastet. An B bleibt die Spannung der Sammelschiene durch die Regelung "
-                 f"konstant. {fixed}"),
-        ("text", f"Die {v['du_lim']} % gelten hier für den Park allein, wie in der TAB der SWK Konstanz. Die D-A-CH-CZ-"
-                 f"Regeln begrenzen dagegen die Wirkung aller Erzeugungs- und Speicheranlagen im Netz zusammen; der "
-                 f"Netzbetreiber kann andere Werte vorgeben. Am Abzweig A ist sonst keine Anlage direkt an das "
-                 f"20-kV-Netz angeschlossen; die Grenze bliebe dort bei geregelter Sammelschiene gleich. An einem "
-                 f"anderen Abzweig erreichen die vorhandenen Anlagen im Modell schon ohne Park {v['du_existing']} %."),
+                 f"{v['load_lim']} % ausgelastet. An B hält die Regelung die Spannung der Sammelschiene konstant. "
+                 f"{fixed}"),
+        ("text", f"Die {v['du_lim']} % gelten hier für den Park allein, wie in der TAB der SWK Konstanz. Die "
+                 "D-A-CH-CZ-Regeln begrenzen dagegen die Wirkung aller Erzeugungs- und Speicheranlagen im Netz "
+                 "zusammen. Der Netzbetreiber kann auch andere Werte vorgeben. Am Abzweig A ist sonst keine Anlage "
+                 "direkt an das 20-kV-Netz angeschlossen, bei geregelter Sammelschiene bliebe die Grenze dort also "
+                 "gleich. An einem anderen Abzweig kommen die vorhandenen Anlagen im Modell schon ohne Park auf "
+                 f"{v['du_existing']} %."),
     ])
     connection = ("Anschluss und Parknetz", [
-        ("text", f"Das Anschlusskabel ist der kleinste Querschnitt der pandapower-Bibliothek, der den Strom bei "
-                 f"P_AV,E, Q_max = {v['q_max']} Mvar und {v['design_u']} pu sowie den Kurzschlussstrom für "
-                 f"{v['clear']} s trägt (k = {v['k']} A·s^0,5/mm²). Vereinfachend fließt der gesamte "
-                 f"Anfangs-Kurzschlusswechselstrom am NAP durch ein Kabelsystem. B braucht wegen der vollen Leistung "
-                 f"zwei parallele Systeme."),
+        ("text", "Gewählt wird der kleinste Querschnitt aus der pandapower-Bibliothek, der den Strom bei P_AV,E, "
+                 f"Q_max = {v['q_max']} Mvar und {v['design_u']} pu trägt und den Kurzschlussstrom {v['clear']} s "
+                 f"lang aushält (k = {v['k']} A·s^0,5/mm²). Vereinfachend wird angenommen, dass der gesamte "
+                 "Anfangs-Kurzschlusswechselstrom am NAP durch ein Kabelsystem fließt. B braucht wegen der vollen "
+                 "Leistung zwei parallele Systeme."),
         ("table", [
             ["Standort", "Kabel", "Bedarf", "Bemessung", "Mindestquerschnitt Kurzschluss"],
             *[[s, cable_name(cab.at[s, "systems"], cab.at[s, "std_type"]),
                f"{num(cab.at[s, 'required_a'], 0)} A", f"{num(cab.at[s, 'rated_a'], 0)} A",
                f"{num(cab.at[s, 'required_mm2'], 0)} mm²"] for s in ("A", "B")],
         ], [0.12, 0.3, 0.16, 0.16, 0.26], 8.6, "Vorbemessung des Anschlusskabels"),
-        ("text", f"An B liegt der Mindestquerschnitt für den Kurzschluss mit {v['sc_mm2_b']} mm² knapp unter "
-                 f"{v['mm2_b']} mm². Die Wahl hängt damit an der angenommenen Abschaltzeit: Bei {v['slow']} s wären "
-                 f"{v['slow_mm2_b']} mm² je System nötig, also {v['slow_cable_b']}."),
+        ("text", f"An B liegt der Mindestquerschnitt für den Kurzschluss mit {v['sc_mm2_b']} mm² nur knapp unter "
+                 f"den gewählten {v['mm2_b']} mm². Hier kommt es auf die angenommene Abschaltzeit an: Bei "
+                 f"{v['slow']} s wären {v['slow_mm2_b']} mm² je System nötig, also {v['slow_cable_b']}."),
         ("table", [
             ["Kurzschlussleistung 110 kV", "A: Netz", "A: mit Park", "B: Netz", "B: mit Park"],
             *[[f"{num(s, 0)} MVA",
@@ -378,29 +383,32 @@ def pages(c, t, v):
                  for site in ("A", "B") for col in ("ikss_grid_ka", "ikss_total_ka")]]
               for s in c["short_circuit"]["hv_levels_mva"]],
         ], [0.28, 0.18, 0.18, 0.18, 0.18], 8.6, "Anfangs-Kurzschlusswechselstrom am NAP"),
-        ("text", f"Die Umrichter des Parks speisen {v['ik_park']} kA ein. Der Anfangs-Kurzschlusswechselstrom am NAP "
-                 f"steigt dadurch bei {v['sc_ref']} MVA um {v['ik_rise_a']} kA (A) bzw. {v['ik_rise_b']} kA (B), weil "
-                 f"Netz- und Umrichterstrom nicht phasengleich sind. Bestehende Erzeugungsanlagen sind als "
-                 f"Stromquellen mit {v['i_fault']} · I_r enthalten."),
+        ("text", f"Die Umrichter des Parks speisen {v['ik_park']} kA ein. Bei {v['sc_ref']} MVA steigt der "
+                 f"Anfangs-Kurzschlusswechselstrom am NAP dadurch um {v['ik_rise_a']} kA (A) bzw. {v['ik_rise_b']} "
+                 "kA (B). Der Anstieg ist etwas kleiner als der Umrichterstrom, weil Netz- und Umrichterstrom "
+                 f"nicht phasengleich sind. Bestehende Erzeugungsanlagen sind als Stromquellen mit {v['i_fault']} · "
+                 "I_r enthalten."),
         ("sub", "Blindleistungsbereich"),
-        ("text", f"Für Spannungen von {v['pq_umin']} bis {v['pq_umax']} pu wird die Q(U)-Vorgabe am NAP auf die "
-                 f"Umrichter zurückgerechnet, für Einspeisungen bis P_AV,E und mit Wirkleistung nur aus der PV. An A "
-                 f"wird so P_AV,E = {v['p_av_e_a']} MW erreicht. An B begrenzt die PV-Leistung die Einspeisung auf "
-                 f"{v['top_b']} MW. Mehr wäre nur mit gleichzeitiger Speicherentladung möglich, die in der "
-                 f"untersuchten Betriebsweise nicht vorkommt. Auch dann bliebe die Einspeisung wegen der Verluste im "
-                 f"Parknetz unter der Summe der Umrichterleistungen von {v['p_emax']} MW; der genaue Höchstwert ist "
-                 f"nicht berechnet. Die PV-Umrichter sind "
-                 f"höchstens zu {v['pv_load_a']} % (A) bzw. {v['pv_load_b']} % (B) ausgelastet, die Speicherumrichter "
-                 f"zu {v['st_load_a']} % bzw. {v['st_load_b']} %, das Kabel zu {v['cab_load_a']} % bzw. "
-                 f"{v['cab_load_b']} %. Die Spannung an den Umrichterklemmen erreicht {v['u_conv_a']} pu (A) bzw. "
-                 f"{v['u_conv_b']} pu (B); zulässige Klemmenspannungen der Hersteller sind nicht geprüft."),
+        ("text", f"Für Spannungen von {v['pq_umin']} bis {v['pq_umax']} pu und Einspeisungen bis P_AV,E wird "
+                 "berechnet, was die Umrichter liefern müssen, damit am NAP die Q(U)-Vorgabe eingehalten wird. Die "
+                 f"Wirkleistung kommt dabei nur aus der PV. An A lässt sich so P_AV,E = {v['p_av_e_a']} MW "
+                 f"erreichen. An B begrenzt die PV-Leistung die Einspeisung auf {v['top_b']} MW. Mehr wäre nur "
+                 "möglich, wenn der Speicher gleichzeitig entlädt, was in der untersuchten Betriebsweise nicht "
+                 "vorkommt. Auch dann bliebe die Einspeisung wegen der Verluste im Parknetz unter der Summe der "
+                 f"Umrichterleistungen von {v['p_emax']} MW. Der genaue Höchstwert wurde nicht berechnet. Die "
+                 f"PV-Umrichter sind höchstens zu {v['pv_load_a']} % (A) bzw. {v['pv_load_b']} % (B) ausgelastet, "
+                 f"die Speicherumrichter zu {v['st_load_a']} % bzw. {v['st_load_b']} %, das Kabel zu "
+                 f"{v['cab_load_a']} % bzw. {v['cab_load_b']} %. An den Umrichterklemmen treten bis zu "
+                 f"{v['u_conv_a']} pu (A) bzw. {v['u_conv_b']} pu (B) auf. Ob die Hersteller das zulassen, wurde "
+                 "nicht geprüft."),
     ])
     year = ("Jahresbetrieb", [
-        ("text", f"Für den Jahresbetrieb werden {v['steps']} Viertelstunden mit Wechselstrom-Lastfluss im ganzen Netz "
-                 f"gerechnet. Die Wirkleistung am NAP ist auf P_AV,E begrenzt, wobei die Verluste im Parknetz "
-                 f"berücksichtigt sind. Der Speicher lädt nur PV-Energie, die sonst abgeregelt würde, und entlädt, "
-                 f"sobald unter P_AV,E Platz ist. Er arbeitet ohne Prognose und ohne Marktbezug. Alle Varianten "
-                 f"behalten Kabel, P_AV,E und die Q(U)-Bezugsgröße von {v['p_emax']} MW."),
+        ("text", f"Der Jahresbetrieb umfasst {v['steps']} Viertelstunden, für die jeweils der "
+                 "Wechselstrom-Lastfluss im ganzen Netz berechnet wird. Die Wirkleistung am NAP ist auf P_AV,E "
+                 "begrenzt, die Verluste im Parknetz sind dabei berücksichtigt. Der Speicher lädt nur PV-Energie, "
+                 "die sonst abgeregelt würde, und entlädt, sobald die Einspeisung unter P_AV,E fällt. Prognosen "
+                 "und Marktpreise spielen keine Rolle. Die Speichervarianten eines Standorts rechnen mit demselben "
+                 f"Kabel, demselben P_AV,E und derselben Q(U)-Bezugsgröße von {v['p_emax']} MW."),
         ("table", [
             ["Kennwert [MWh/a]", "A ohne Speicher", f"A mit {v['st_h']} h", f"A mit {v['h4']} h",
              f"B mit {v['st_h']} h"],
@@ -411,59 +419,64 @@ def pages(c, t, v):
             ["Nettoeinspeisung am NAP", v["nap_a0"], v["nap_a"], v["nap_a4"], v["nap_b"]],
         ], [0.28, 0.18, 0.18, 0.18, 0.18], 8.6, "Jahresenergie"),
         ("image", "tagesverlauf", 190, "Tagesverlauf an A an einem sonnigen Sommertag"),
-        ("text", f"Der 2-h-Speicher vermeidet an A {v['avoided']} % der Abregelung; die entladene Energie entspricht "
-                 f"{v['cycles']} Vollzyklen im Jahr. Mit {v['h4']} h speist A {v['a4_vs_b']} ein als B: Restabregelung, "
-                 f"Speicher-, Kabel- und Trafoverluste summieren sich an A auf {v['losses_a4']} MWh/a, an B fallen "
-                 f"allein in Kabel und Stationen {v['losses_b']} MWh/a an. An B wird auch ohne Speicher nicht "
-                 f"abgeregelt; der Speicher wird dort netzseitig nicht gebraucht."),
+        ("text", f"Der 2-h-Speicher vermeidet an A {v['avoided']} % der Abregelung und kommt dabei auf "
+                 f"{v['cycles']} Vollzyklen im Jahr. Mit {v['h4']} h speist A {v['a4_vs_b']} ein als B. "
+                 "Restabregelung, Speicher-, Kabel- und Trafoverluste summieren sich an A dann auf "
+                 f"{v['losses_a4']} MWh/a, während an B allein in Kabel und Stationen {v['losses_b']} MWh/a "
+                 "verloren gehen. An B wird auch ohne Speicher nicht abgeregelt. Für den Netzanschluss wäre er "
+                 "dort also nicht nötig."),
         ("text", f"Bei {v['low_yield']} kWh/kWp sinkt die Abregelung an A auf {v['low0']} MWh/a ohne und "
-                 f"{v['low2']} MWh/a mit Speicher; A speist dann {v['low_gap']} MWh/a mehr ein als B. Der Abstand von "
-                 f"{v['gap']} MWh/a im Hauptfall entspricht im Jahresmittel {v['gap_kw']} kW. Nicht abgebildete "
-                 f"Verluste wie Leerlaufverluste und Eigenbedarf können den Abstand verändern; ihre Größe ist nicht "
-                 f"bestimmt. In beiden Ertragsfällen sind A und B mit {v['st_h']}-h-Speicher nach der "
-                 f"Jahresnettoeinspeisung daher etwa gleichwertig."),
+                 f"{v['low2']} MWh/a mit Speicher. A speist dann mit Speicher {v['low_gap']} MWh/a mehr ein als B. "
+                 f"Im Hauptfall entspricht der Abstand von {v['gap']} MWh/a im Jahresmittel nur {v['gap_kw']} kW. "
+                 "Leerlaufverluste und Eigenbedarf sind im Modell nicht enthalten und können ihn verschieben. In "
+                 f"beiden Ertragsfällen sind A und B mit {v['st_h']}-h-Speicher nach der Nettoeinspeisung deshalb "
+                 "etwa gleichwertig."),
     ])
     peak = (f"Die höchste Spannung im 20-kV-Netz steigt von {v['u_base_max']} auf {v['u_mv_max']} pu."
             if v["park_raises_u"] else
-            f"Die höchste Spannung im 20-kV-Netz bleibt mit {v['u_mv_max']} pu beim Wert ohne Park.")
+            f"Die höchste Spannung im 20-kV-Netz ist mit {v['u_mv_max']} pu dieselbe wie ohne Park.")
     voltage = ("Blindleistung und Spannung im Betrieb", [
         ("image", "blindleistung", 180, "Blindleistung nach Q(U) am Standort A"),
-        ("text", f"An A liegt die Spannung am NAP im Betrieb bei höchstens {v['u_nap_max_a']} pu. Der Park bezieht "
-                 f"dann nach Q(U) {v['q_min_a']} Mvar induktive Blindleistung und senkt so die Spannungsanhebung. Die "
-                 f"größte Spannungsänderung gegenüber dem Jahr ohne Park beträgt {v['du_op_a']} % und bleibt damit "
-                 f"unter dem Wert der Planungsfälle mit cos φ = 1. An B hält die Regelung des Umspannwerks "
-                 f"{v['setpoint']} pu, Q(U) fordert dort keine Blindleistung. Die Umrichter stellen Blindleistung auch "
-                 f"nachts bereit (Annahme); der Park bezieht dabei {v['import_a']} MWh/a (A) bzw. {v['import_b']} "
-                 f"MWh/a (B) Wirkenergie."),
-        ("text", f"Mit dem Park bleibt jede Viertelstunde an beiden Standorten im Band von {v['u_min']} bis "
-                 f"{v['u_max']} pu. {peak} Keine Leitung und kein Transformator des SimBench-Netzes wird "
-                 f"überlastet. Die Stationstransformatoren im Park sind nicht einzeln geprüft; ihre "
-                 f"Bemessungsleistung liegt über der Umrichterleistung der jeweiligen Gruppe."),
+        ("text", f"An A beträgt die Spannung am NAP im Betrieb höchstens {v['u_nap_max_a']} pu. Der Park bezieht "
+                 f"dann nach Q(U) {v['q_min_a']} Mvar induktive Blindleistung und wirkt so der Spannungsanhebung "
+                 f"entgegen. Gegenüber dem Jahr ohne Park ändert sich die Spannung um höchstens {v['du_op_a']} %, "
+                 "also weniger als in den Planungsfällen mit cos φ = 1. An B hält die Regelung des Umspannwerks "
+                 f"{v['setpoint']} pu. Bei dieser Spannung verlangt die Q(U)-Kennlinie keine Blindleistung. Es wird "
+                 "angenommen, dass die Umrichter auch nachts Blindleistung bereitstellen. Der Park bezieht dafür "
+                 f"{v['import_a']} MWh/a (A) bzw. {v['import_b']} MWh/a (B) Wirkenergie."),
+        ("text", f"Ohne die Spannungsregelung im Umspannwerk ließe sich das Band nicht einhalten. Mit der festen "
+                 f"Quellspannung von {v['fixed_source']} pu läge die Spannung schon ohne Park in {v['fixed_share']} % "
+                 f"der Viertelstunden außerhalb. Mit geregelter Sammelschiene bleibt sie ohne Park zwischen "
+                 f"{v['u_base_min']} und {v['u_base_max']} pu."),
+        ("text", "Mit dem Park bleibt die Spannung an beiden Standorten in jeder Viertelstunde zwischen "
+                 f"{v['u_min']} und {v['u_max']} pu. {peak} Im SimBench-Netz wird weder eine Leitung noch ein "
+                 "Transformator überlastet. Die Stationstransformatoren im Park wurden nicht einzeln geprüft. Ihre "
+                 "Bemessungsleistung liegt über der Umrichterleistung der jeweiligen Gruppe."),
     ])
     checks = ("Validierung und Grenzen", [
         ("sub", "Validierung"),
-        ("text", f"Die Netzgrenzen werden mit pandapower (Newton-Raphson) gesucht. Am gefundenen Grenzwert rechnet das "
-                 f"Fixpunktverfahren des Jahresbetriebs denselben Zustand nach; die relative Spannungsänderung "
-                 f"unterscheidet sich um weniger als {v['solver']}. Beide Verfahren nutzen dasselbe Netzmodell, der "
-                 f"Vergleich prüft also die Lösung und nicht die Netzdaten. Die Zeitreihe wird an {v['n_points']} "
-                 f"Betriebspunkten ({v['n_a']} an A, {v['n_b']} an B, {v['n_times']} Zeitpunkte) mit pandapower "
-                 f"nachgerechnet: Spannungsfehler < {v['u_error']} pu, Auslastungsfehler < {v['loading_error']} %. "
-                 f"Das Parknetz wird vorwärts in pandapower gerechnet und weicht am NAP um weniger als "
-                 f"{v['park_error']} MW ab. Die Energiebilanz jedes Jahreslaufs schließt besser als {v['balance']} MWh. "
-                 f"Eine lineare Abschätzung ΔU/U ≈ R·P/U² über den Pfad zum NAP ergibt an der Grenze von A "
-                 f"{v['du_linear']} % statt {v['du_flow']} % aus dem Lastfluss."),
+        ("text", "Die Netzgrenzen wurden mit pandapower (Newton-Raphson) gesucht. Das Fixpunktverfahren des "
+                 "Jahresbetriebs ergibt am Grenzwert denselben Zustand, die relative Spannungsänderung "
+                 f"unterscheidet sich um weniger als {v['solver']}. Weil beide Verfahren dasselbe Netzmodell "
+                 "nutzen, bestätigt der Vergleich nur die Rechnung und nicht die Netzdaten. Aus der Zeitreihe "
+                 f"wurden {v['n_points']} Betriebspunkte ({v['n_a']} an A, {v['n_b']} an B, {v['n_times']} "
+                 f"Zeitpunkte) mit pandapower nachgerechnet. Die Abweichungen liegen unter {v['u_error']} pu bei "
+                 f"der Spannung und unter {v['loading_error']} % bei der Auslastung. Für das Parknetz weicht die "
+                 f"Kontrollrechnung in pandapower am NAP um weniger als {v['park_error']} MW ab. Die Energiebilanz "
+                 f"geht in jedem Jahreslauf bis auf {v['balance']} MWh auf. Eine lineare Abschätzung mit ΔU/U ≈ "
+                 f"R·P/U² über den Pfad zum NAP ergibt an der Grenze von A {v['du_linear']} %, der Lastfluss "
+                 f"{v['du_flow']} %."),
         ("sub", "Grenzen"),
-        ("text", f"Die Studie ist eine Modellstudie und keine Netzverträglichkeitsprüfung. SimBench bildet kein reales "
-                 f"Netz ab; Parameter des 110-kV-Netzes, Stationsdaten und Wirkungsgrade sind Annahmen, die "
-                 f"Stufenschalter regeln ideal und stufenlos. Das Mittelspannungsnetz im Park ist nicht entworfen: Die "
-                 f"Stationen sind je Gruppe zusammengefasst, Kabel zwischen ihnen fehlen. Die Grenzwerte stammen aus Beispiel-TAB zweier "
-                 f"Netzbetreiber und eigenen Planungsannahmen. Die VDE-AR-N 4110 wurde nicht im Einzelnen "
-                 f"ausgewertet; ab {v['rule_from']} gilt die Ausgabe {v['rule_next']}, für Übergangsfälle bleibt die "
-                 f"Ausgabe {v['rule_now']} anwendbar. Nicht untersucht sind der Ausfall eines "
-                 f"Transformators (n-1), Schutz, Dynamik, Oberschwingungen, die Kabelverlegung, Kosten und Erlöse. "
-                 f"Der Speicher arbeitet nur gegen die Abregelung; ein Einsatz nach Strompreisen kann Ladezeiten, "
-                 f"Abregelung und Ausnutzung des Anschlusses an beiden Standorten in nicht untersuchter Richtung "
-                 f"verändern."),
+        ("text", "Die Modellstudie ersetzt keine Netzverträglichkeitsprüfung. SimBench bildet kein reales Netz ab. "
+                 "Die Parameter des 110-kV-Netzes, die Stationsdaten und die Wirkungsgrade sind Annahmen, und die "
+                 "Stufenschalter regeln ideal und stufenlos. Das Mittelspannungsnetz im Park ist vereinfacht: Die "
+                 "Stationen sind je Gruppe zusammengefasst, die Kabel dazwischen fehlen. Die Grenzwerte stammen "
+                 "aus den TAB zweier Netzbetreiber und aus eigenen Planungsannahmen. Die VDE-AR-N 4110 wurde nicht "
+                 f"im Einzelnen ausgewertet. Ab {v['rule_from']} gilt die Ausgabe {v['rule_next']}, für "
+                 f"Übergangsfälle bleibt die Ausgabe {v['rule_now']} anwendbar. Nicht untersucht wurden der Ausfall "
+                 "eines Transformators (n-1), Schutz, Dynamik, Oberschwingungen, die Kabelverlegung, Kosten und "
+                 "Erlöse. Der Speicher dient hier nur dazu, Abregelung zu vermeiden. Ein Betrieb nach Strompreisen "
+                 "würde Ladezeiten, Abregelung und Ausnutzung des Anschlusses an beiden Standorten verändern."),
         ("sub", "Quellen"),
         ("table", [
             ["Quelle", "Verwendung"],
