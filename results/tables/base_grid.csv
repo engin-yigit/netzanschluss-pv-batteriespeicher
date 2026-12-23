@@ -1,0 +1,2 @@
+u_mv_max_pu,u_mv_min_pu,band_violations,loading_max_percent,residual_mva,fixed_source_pu,fixed_u_mv_max_pu,fixed_u_mv_min_pu,fixed_quarter_hours_outside,fixed_share_outside
+1.054427,1.003066,0,58.831422,0.000000,1.025000,1.062720,1.006864,2752,0.078324

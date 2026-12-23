@@ -1,0 +1,3 @@
+site,bus,route_km,hosting_mw,governing_case,governing_limit,p_emax_mw,p_av_e_mw,export_limited
+A,35,1.000000,7.400000,hPV,du,14.200000,7.400000,True
+B,2,5.500000,16.000000,hW,,14.200000,14.200000,False

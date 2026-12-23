@@ -1,0 +1,10 @@
+pandapower==3.4.0
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.13.1
+matplotlib==3.10.8
+networkx==3.6.1
+reportlab==4.4.9
+pypdf==6.21.4
+simbench==1.6.3
+pillow==13.0.0

@@ -1,0 +1,3 @@
+std_type,systems,total_mm2,required_a,rated_a,required_mm2,feasible,site,km,p_av_e_mw,q_max_mvar,ikss_ka,p_top_min_mw,p_top_max_mw,required_mm2_slow,std_type_slow,systems_slow
+NA2XS2Y 1x120 RM/25 12/20 kV,1,120,262.018760,283.000000,53.326969,True,A,1.000000,7.400000,4.686000,7.089078,7.400000,7.400000,75.415723,NA2XS2Y 1x120 RM/25 12/20 kV,1
+NA2XS2Y 1x95 RM/25 12/20 kV,2,190,447.318232,504.000000,92.376129,True,B,5.500000,14.200000,4.686000,12.280120,9.824698,9.922391,130.639574,NA2XS2Y 1x150 RM/25 12/20 kV,2

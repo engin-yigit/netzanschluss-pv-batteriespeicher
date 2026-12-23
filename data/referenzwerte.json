@@ -1,0 +1,43 @@
+{
+  "innovation_tender": {
+    "source": "Bundesnetzagentur, Innovationsausschreibung zum Gebotstermin 1. September 2026, Ergebnisseite und Zuschlagsliste",
+    "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Ausschreibungen/Innovation/GT1092026/artikel.html",
+    "award_list_url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Ausschreibungen/_DL/Innovations/Zuschlagslisten/ZuschlagslisteSep26.xlsx?__blob=publicationFile&v=3",
+    "accessed": "2026-12-20",
+    "bid_date": "2026-09-01",
+    "awards": 32,
+    "awarded_kw": 480111,
+    "awards_with_solar_and_storage": 32,
+    "smallest_award_kw": 2684,
+    "largest_award_kw": 27500,
+    "note": "Anzahl der Zeilen mit Solar- und Speichereinheit sowie kleinste und größte Gebotsmenge aus eigener Auswertung der Zuschlagsliste"
+  },
+  "pv_yield": {
+    "source": "Fraunhofer ISE, Aktuelle Fakten zur Photovoltaik in Deutschland",
+    "version": "2026-12-09",
+    "url": "https://www.ise.fraunhofer.de/de/veroeffentlichungen/studien/aktuelle-fakten-zur-photovoltaik-in-deutschland.html",
+    "accessed": "2026-12-20",
+    "specific_yield_kwh_per_kwp": 1080,
+    "plane_irradiation_kwh_per_m2": 1270,
+    "performance_ratio": 0.85,
+    "ac_dc_ratio_large_plants": 0.85,
+    "note": "Beispielwerte für eine neue, nach Süden ausgerichtete Anlage"
+  },
+  "storage_requirement": {
+    "source": "Innovationsausschreibungsverordnung, § 13 Abs. 2 Nr. 1 und Abs. 4",
+    "url": "https://www.gesetze-im-internet.de/innausv/__13.html",
+    "accessed": "2026-12-21",
+    "min_share_of_total_installed_power": 0.25,
+    "min_charging_hours_at_rated_power": 2,
+    "charging": "zwischengespeicherter Strom ausschließlich aus den anderen Anlagenteilen"
+  },
+  "connection_rule": {
+    "source": "VDE FNN, TAR Mittelspannung",
+    "url": "https://www.vde.com/de/fnn/themen/tar/tar-mittelspannung-vde-ar-n-4110",
+    "accessed": "2026-12-21",
+    "edition_in_force": "VDE-AR-N 4110:2023-09",
+    "next_edition": "VDE-AR-N 4110:2027-01",
+    "next_edition_from": "2027-01-01",
+    "transition": "Für Übergangsregelungen bleibt die Ausgabe 2023-09 gültig; ein Enddatum wird dort nicht genannt."
+  }
+}

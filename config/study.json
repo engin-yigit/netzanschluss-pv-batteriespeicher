@@ -1,0 +1,76 @@
+{
+  "study_date": "2026-12-23",
+  "grid": {
+    "network": "1-MV-rural--0-sw",
+    "busbar_setpoint_pu": 1.02,
+    "stress_cases": ["hW", "hPV", "lW", "lPV"]
+  },
+  "candidates": {
+    "A": {"bus": 35, "route_km": 1.0, "label": "Abzweig Bus 35"},
+    "B": {"bus": 2, "route_km": 5.5, "label": "UW-Sammelschiene Bus 2"}
+  },
+  "criteria": {
+    "u_min_pu": 0.965,
+    "u_max_pu": 1.055,
+    "du_max": 0.02,
+    "loading_max_percent": 100.0,
+    "hosting_step_mw": 0.1,
+    "hosting_scan_step_mw": 0.5,
+    "hosting_resolution_mw": 0.01,
+    "hosting_scan_max_mw": 16.0
+  },
+  "pv": {
+    "module_mwp": 12.0,
+    "ac_dc_ratio": 0.85,
+    "profile": "PV3",
+    "specific_yield_kwh_per_kwp": 1080,
+    "yield_sensitivity_kwh_per_kwp": 950
+  },
+  "storage": {
+    "power_mw": 4.0,
+    "hours": 2.0,
+    "efficiency": 0.95,
+    "hours_sensitivity": [0.0, 1.0, 4.0]
+  },
+  "converter": {
+    "power_factor_rated": 0.95,
+    "fault_current_pu": 1.2
+  },
+  "reactive_power": {
+    "q_ratio": 0.33,
+    "u_q0_pu": 1.02,
+    "u_full_pu": 1.06
+  },
+  "stations": {
+    "pv": {"count": 4, "rating_mva": 3.15},
+    "storage": {"count": 2, "rating_mva": 2.5},
+    "uk": 0.06,
+    "ur": 0.01,
+    "lv_kv": 0.8
+  },
+  "cable": {
+    "types": [
+      "NA2XS2Y 1x95 RM/25 12/20 kV",
+      "NA2XS2Y 1x120 RM/25 12/20 kV",
+      "NA2XS2Y 1x150 RM/25 12/20 kV",
+      "NA2XS2Y 1x185 RM/25 12/20 kV",
+      "NA2XS2Y 1x240 RM/25 12/20 kV"
+    ],
+    "max_parallel": 2,
+    "design_voltage_pu": 0.965,
+    "k_al_xlpe": 94,
+    "clearing_time_s": 0.5,
+    "clearing_time_sensitivity_s": 1.0
+  },
+  "short_circuit": {
+    "hv_levels_mva": [500, 1000, 2000],
+    "reference_mva": 1000,
+    "rx": 0.1
+  },
+  "pq_check": {
+    "u_min_pu": 0.96,
+    "u_max_pu": 1.065,
+    "u_step_pu": 0.005,
+    "pv_shares": [0.2, 0.5, 1.0]
+  }
+}

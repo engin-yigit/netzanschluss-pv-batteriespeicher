@@ -1,0 +1,9 @@
+site,case,hosting_mw,searched_to_mw,limit,limit_detail,reentry
+A,hW,7.484375,16.000000,du,bus 39,False
+B,hW,16.000000,16.000000,,,False
+A,hPV,7.480469,16.000000,du,bus 39,False
+B,hPV,16.000000,16.000000,,,False
+A,lW,7.496094,16.000000,du,bus 35,False
+B,lW,16.000000,16.000000,,,False
+A,lPV,7.496094,16.000000,du,bus 35,False
+B,lPV,16.000000,16.000000,,,False
